@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Clone Lite</title>
+    <!-- Modern stylish fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="glow blob-1"></div>
+        <div class="glow blob-2"></div>
+        <div class="glow blob-3"></div>
+    </div>
+
+    <div class="container glass-panel">
+        <header>
+            <h1>Voice Clone <span>Lite</span></h1>
+            <p>Zero-shot voice cloning using AI. Upload a short, clear sample of your voice, type some text, and hear the magic.</p>
+        </header>
+
+        <form id="synth-form" class="synth-form">
+            <!-- Upload Area -->
+            <div class="form-group">
+                <label>1. Upload Reference Voice (3-10s clear audio, .wav)</label>
+                <div class="file-drop-area" id="file-drop-area">
+                    <span class="file-msg">Drag & drop your audio file or click to browse</span>
+                    <input class="file-input" type="file" id="reference_audio" name="reference_audio" accept="audio/wav, audio/mpeg, audio/flac" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Text Input Area -->
+                <div class="form-group flex-2">
+                    <label for="text">2. Enter Text to Synthesize</label>
+                    <textarea id="text" name="text" rows="4" placeholder="Hello! I am reading this text with your exact voice..." required></textarea>
+                </div>
+                
+                <!-- Language Selector -->
+                <div class="form-group flex-1">
+                    <label for="language">3. Language</label>
+                    <select id="language" name="language">
+                        <option value="zh-cn">Chinese (zh-cn)</option>
+                        <option value="en">English (en)</option>
+                        <option value="ja">Japanese (ja)</option>
+                        <option value="ko">Korean (ko)</option>
+                        <option value="de">German (de)</option>
+                        <option value="fr">French (fr)</option>
+                        <option value="es">Spanish (es)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button type="submit" id="submit-btn" class="primary-btn">
+                <span class="btn-text">Generate Voice</span>
+                <span class="spinner hidden"></span>
+            </button>
+        </form>
+
+        <!-- Result Section -->
+        <div id="result-section" class="result-section hidden glass-panel-inner">
+            <h3>Generated File</h3>
+            <audio id="audio-player" controls class="custom-audio-player">
+                Your browser does not support the audio element.
+            </audio>
+            <a id="download-link" class="secondary-btn" href="#" download="synthesized_audio.wav">Download Audio</a>
+        </div>
+        
+        <div id="error-message" class="error-message hidden"></div>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>

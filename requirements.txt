@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+TTS==0.22.0
+torch
+torchaudio
+torchvision
+soundfile
+numpy<2.0
+scipy
